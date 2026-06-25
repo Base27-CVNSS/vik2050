@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VIK 2050 – Vietnamese Intelligence Kernel | Kernel tri thức tiếng Việt</title>
+<meta name="description" content="VIK 2050 – Vietnamese Intelligence Kernel: kernel tri thức tiếng Việt cho AI, NLP, LLM, VLIC, CVNSS4.0, BilaKey, Web3 provenance, 54 dân tộc và hạ tầng ngôn ngữ số Việt Nam." />
+<meta name="theme-color" content="#09040b" />
+<style>
+:root{
+  --bg:#09040b;
+  --bg2:#120814;
+  --bg3:#1a0a0e;
+  --card:rgba(22,14,24,.72);
+  --card2:rgba(255,255,255,.06);
+  --ink:#fff4dc;
+  --muted:#c5b79a;
+  --line:rgba(245,203,102,.22);
+  --gold:#f5cb66;
+  --gold2:#ffe7a6;
+  --jade:#11d5a7;
+  --cyan:#20e8ff;
+  --violet:#b66cff;
+  --rose:#ff5b7f;
+  --red:#981e2f;
+  --paper:#fff7e3;
+  --shadow:0 30px 90px rgba(0,0,0,.52);
+  --radius:28px;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --serif:Georgia,"Times New Roman","Noto Serif",serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);color:var(--ink);min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(circle at 10% -10%, rgba(182,108,255,.22), transparent 26%),
+    radial-gradient(circle at 94% 1%, rgba(32,232,255,.16), transparent 24%),
+    radial-gradient(circle at 60% 98%, rgba(245,203,102,.12), transparent 32%),
+    linear-gradient(135deg,#06040a 0%,#110711 41%,#21090f 100%);
+}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(245,203,102,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(245,203,102,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.18));}
+body::after{content:"語 義 智 核 · Quốc ngữ · Hán Nôm · CVNSS";position:fixed;right:-90px;bottom:34px;z-index:-1;color:rgba(245,203,102,.055);font-family:var(--serif);font-size:72px;letter-spacing:14px;transform:rotate(-90deg);white-space:nowrap;pointer-events:none;}
+a{color:inherit;text-decoration:none} button,input{font:inherit}.hide{display:none!important}
+.shell{display:grid;grid-template-columns:316px 1fr;min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 18px;border-right:1px solid var(--line);background:rgba(9,4,11,.82);backdrop-filter:blur(24px)}
+.brand{display:flex;gap:14px;align-items:center;margin-bottom:20px}.seal{width:58px;height:58px;border-radius:22px;display:grid;place-items:center;background:conic-gradient(from 220deg,var(--gold),var(--jade),var(--cyan),var(--violet),var(--gold));box-shadow:0 0 28px rgba(245,203,102,.42);position:relative}.seal::after{content:"VIK";position:absolute;inset:4px;border-radius:19px;background:linear-gradient(135deg,#19080d,#351315);display:grid;place-items:center;font-weight:1000;color:var(--gold2);letter-spacing:-1px}.brand h1{font-size:19px;line-height:1.05}.brand small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.side-actions{display:grid;gap:9px;margin:18px 0}.search{width:100%;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.07);color:var(--ink);padding:12px 15px;outline:none}.search::placeholder{color:#998c75}.pill-row{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--gold2);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800}.nav{display:grid;gap:5px;margin:16px 0 24px}.nav a{display:flex;gap:11px;align-items:center;border-radius:999px;padding:10px 12px;color:#e8dac1;font-size:14px;font-weight:650;transition:.18s}.nav a:hover,.nav a.active{background:rgba(245,203,102,.12);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(245,203,102,.18)}.dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--cyan));box-shadow:0 0 12px var(--cyan)}.note{border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.055);padding:16px;color:var(--muted);font-size:13px;line-height:1.55}.note b{color:var(--gold2)}
+.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:14px 28px;border-bottom:1px solid rgba(245,203,102,.18);background:rgba(9,4,11,.72);backdrop-filter:blur(18px)}.crumb{font-size:13px;color:var(--muted)}.top-actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.06);color:var(--ink);padding:10px 15px;font-weight:850;cursor:pointer;transition:.18s}.btn:hover{transform:translateY(-1px);box-shadow:0 0 22px rgba(32,232,255,.18)}.btn.primary{border:none;color:#130a0d;background:linear-gradient(135deg,var(--gold),var(--jade));box-shadow:0 0 28px rgba(245,203,102,.25)}
+main{max-width:1540px;margin:0 auto;padding:0 30px 72px}.hero{padding:64px 0 44px}.kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(245,203,102,.35);background:rgba(245,203,102,.09);border-radius:999px;padding:8px 14px;color:var(--gold2);font-size:13px;font-weight:1000;text-transform:uppercase;letter-spacing:.7px;margin-bottom:22px}.hero h2{font-size:clamp(42px,7vw,92px);line-height:.98;letter-spacing:-3.2px;max-width:1120px}.gradient{background:linear-gradient(105deg,var(--gold2),var(--cyan),var(--violet),var(--gold));-webkit-background-clip:text;color:transparent;text-shadow:0 0 34px rgba(245,203,102,.18)}.lead{max-width:1060px;margin:24px 0 28px;color:#dfd0b5;font-size:20px;line-height:1.68}.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:22px}.card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.035));box-shadow:var(--shadow);padding:25px;position:relative;overflow:hidden}.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(32,232,255,.13),transparent 34%);pointer-events:none}.card h3{font-size:23px;margin-bottom:10px}.card p,.card li{color:var(--muted);line-height:1.65}.card ul{margin-left:19px}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:19px}.stat{border:1px solid rgba(245,203,102,.18);border-radius:22px;background:rgba(0,0,0,.2);padding:14px}.stat b{display:block;font-size:26px;color:var(--gold2)}.stat span{font-size:12px;color:var(--muted)}
+.section{padding:56px 0;border-top:1px solid rgba(245,203,102,.12)}.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}.eyebrow{color:var(--jade);font-size:12px;text-transform:uppercase;font-weight:1000;letter-spacing:1px;margin-bottom:8px}.section h2{font-size:clamp(30px,4vw,52px);line-height:1.06;letter-spacing:-1.5px}.subtitle{max-width:980px;color:var(--muted);line-height:1.7;margin-top:10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.mini{border:1px solid rgba(245,203,102,.18);border-radius:24px;background:rgba(255,255,255,.055);padding:18px;min-height:100%;position:relative;overflow:hidden}.mini:hover{border-color:rgba(32,232,255,.38);box-shadow:0 0 28px rgba(32,232,255,.11)}.mini h3{font-size:20px;margin-bottom:8px}.mini p{color:var(--muted);line-height:1.58;font-size:14.5px}.tag{display:inline-flex;border:1px solid rgba(245,203,102,.22);border-radius:999px;color:var(--gold2);font-family:var(--mono);font-size:12px;padding:5px 9px;margin:4px 4px 0 0;background:rgba(245,203,102,.06)}
+.stack-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.stack{display:flex;flex-direction:column-reverse;gap:10px}.layer{display:grid;grid-template-columns:76px 1fr;gap:14px;border:1px solid rgba(245,203,102,.2);border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.035));padding:14px}.layer-code{height:58px;border-radius:18px;display:grid;place-items:center;font-weight:1000;background:linear-gradient(135deg,rgba(245,203,102,.22),rgba(32,232,255,.13));color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.layer h4{font-size:18px}.layer p{color:var(--muted);line-height:1.5;font-size:13.5px}.architecture-map{display:grid;gap:14px}.plane{border:1px solid rgba(245,203,102,.2);border-radius:26px;background:rgba(255,255,255,.055);padding:20px}.plane h3{color:var(--gold2);margin-bottom:8px}.plane p{color:var(--muted);line-height:1.6}.flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.flow span{border-radius:999px;border:1px solid rgba(32,232,255,.24);padding:8px 10px;color:#dff8ff;background:rgba(32,232,255,.06);font-size:13px;font-weight:750}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 22px}.filter{border:1px solid rgba(245,203,102,.22);background:rgba(255,255,255,.055);color:var(--ink);padding:9px 13px;border-radius:999px;cursor:pointer;font-weight:850;font-size:13px}.filter.active{background:linear-gradient(135deg,var(--gold),var(--jade));color:#130a0d;border:none}.grammar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}.grammar-card{border:1px solid rgba(245,203,102,.18);border-radius:24px;background:rgba(255,255,255,.055);padding:18px}.grammar-no{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--red));font-weight:1000;color:#140b0d;margin-bottom:10px}.grammar-card h3{font-size:18px;margin-bottom:8px}.grammar-card p{color:var(--muted);line-height:1.55;font-size:14px}.grammar-card .meta{margin-top:11px;color:#d9f8f2;font-size:12.5px;line-height:1.5}.table-wrap{overflow-x:auto;border:1px solid rgba(245,203,102,.2);border-radius:28px;background:rgba(255,255,255,.055);box-shadow:var(--shadow)}table{width:100%;border-collapse:collapse;min-width:900px}th,td{padding:15px 16px;border-bottom:1px solid rgba(245,203,102,.14);text-align:left;vertical-align:top}th{color:var(--gold2);background:rgba(0,0,0,.22);font-size:13px;text-transform:uppercase;letter-spacing:.4px}td{color:#eaddc6;line-height:1.55}td small{color:var(--muted)}.codebox{font-family:var(--mono);white-space:pre-wrap;background:#070a12;color:#d8fff6;border:1px solid rgba(32,232,255,.22);border-radius:22px;padding:18px;line-height:1.55;overflow:auto}.timeline{position:relative;display:grid;gap:16px}.mile{display:grid;grid-template-columns:170px 1fr;gap:18px;border:1px solid rgba(245,203,102,.18);border-radius:26px;background:rgba(255,255,255,.055);padding:18px}.year{font-weight:1000;color:var(--gold2);font-size:22px}.contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}.contact-card{border:1px solid rgba(245,203,102,.25);border-radius:30px;background:linear-gradient(135deg,rgba(245,203,102,.1),rgba(32,232,255,.055));padding:24px}.license-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.footer{border-top:1px solid rgba(245,203,102,.2);padding:34px 30px 54px;color:var(--muted);text-align:center}.footer b{color:var(--gold2)}
+@media(max-width:1120px){.shell{grid-template-columns:1fr}.sidebar{position:relative;height:auto}.nav{grid-template-columns:repeat(2,1fr)}.hero-grid,.stack-wrap,.grid-2,.contact{grid-template-columns:1fr}.grid,.grid-4,.license-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){main{padding:0 16px 48px}.topbar{align-items:flex-start;flex-direction:column;padding:14px 16px}.hero h2{font-size:42px;letter-spacing:-1.8px}.lead{font-size:17px}.stat-grid,.grid,.grid-4,.license-list,.nav{grid-template-columns:1fr}.layer{grid-template-columns:1fr}.mile{grid-template-columns:1fr}.sidebar{padding:18px 14px}.section{padding:42px 0}.card{padding:19px}.grammar-grid{grid-template-columns:1fr}}
+@media print{.sidebar,.topbar,.filters,.btn{display:none}.shell{display:block}body{background:#fff;color:#000}main{max-width:100%;padding:0}.card,.mini,.plane,.grammar-card,.table-wrap{box-shadow:none;background:#fff;color:#000;border-color:#ccc}.muted,.subtitle,.mini p,.card p,.card li,.grammar-card p{color:#333}}
+
+/* VIK layer popup modal */
+.layer{cursor:pointer;position:relative;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.layer:hover,.layer:focus{transform:translateY(-2px);border-color:rgba(32,232,255,.55);box-shadow:0 18px 45px rgba(32,232,255,.12), inset 0 0 0 1px rgba(245,203,102,.08);background:linear-gradient(135deg,rgba(245,203,102,.105),rgba(32,232,255,.055))}
+.layer:focus{outline:2px solid rgba(32,232,255,.55);outline-offset:4px}
+.layer::after{content:'Chi tiết';position:absolute;right:14px;top:12px;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(32,232,255,.25);background:rgba(32,232,255,.06);padding:5px 8px;border-radius:999px;opacity:.72}
+.vik-modal{position:fixed;inset:0;z-index:9999;display:none;place-items:center;padding:24px;background:radial-gradient(circle at 20% 10%,rgba(32,232,255,.18),transparent 35%),radial-gradient(circle at 80% 20%,rgba(245,203,102,.18),transparent 34%),rgba(5,2,8,.82);backdrop-filter:blur(16px)}
+.vik-modal.show{display:grid}
+.vik-dialog{width:min(1040px,96vw);max-height:88vh;overflow:auto;border:1px solid rgba(245,203,102,.38);border-radius:34px;background:linear-gradient(135deg,rgba(14,8,18,.98),rgba(28,12,18,.96));box-shadow:0 35px 120px rgba(0,0,0,.65),0 0 70px rgba(245,203,102,.12)}
+.vik-dialog-head{position:sticky;top:0;z-index:2;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:24px 26px;border-bottom:1px solid rgba(245,203,102,.22);background:linear-gradient(135deg,rgba(14,8,18,.98),rgba(35,13,20,.98));backdrop-filter:blur(16px)}
+.vik-dialog-title{display:flex;gap:16px;align-items:flex-start}.vik-badge{width:74px;min-width:74px;height:74px;border-radius:24px;display:grid;place-items:center;font-weight:1000;font-size:20px;color:var(--gold2);background:linear-gradient(135deg,rgba(245,203,102,.27),rgba(32,232,255,.13));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 18px 50px rgba(245,203,102,.12)}
+.vik-dialog h2{font-size:clamp(26px,4vw,44px);line-height:1.05;margin:0;color:var(--gold2)}.vik-dialog .sub{color:var(--muted);margin-top:8px;line-height:1.55}.vik-close{border:1px solid rgba(245,203,102,.26);background:rgba(255,255,255,.06);color:var(--gold2);border-radius:18px;width:46px;height:46px;font-size:28px;cursor:pointer}.vik-close:hover{background:rgba(245,203,102,.12)}
+.vik-dialog-body{padding:26px}.vik-modal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.vik-info{border:1px solid rgba(245,203,102,.2);border-radius:24px;padding:18px;background:rgba(255,255,255,.055)}.vik-info h3{color:var(--cyan);font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}.vik-info p,.vik-info li{color:#f3e7ca;line-height:1.65}.vik-info ul{padding-left:18px}.vik-info.full{grid-column:1/-1}.vik-kv{display:grid;grid-template-columns:160px 1fr;gap:10px;border-top:1px solid rgba(245,203,102,.16);padding-top:12px;margin-top:12px}.vik-kv b{color:var(--gold2)}.vik-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.vik-chips span{font-size:12px;font-weight:850;border:1px solid rgba(32,232,255,.25);border-radius:999px;padding:7px 10px;color:#dffaff;background:rgba(32,232,255,.055)}
+@media(max-width:760px){.vik-modal{padding:10px}.vik-dialog{border-radius:24px}.vik-dialog-head{padding:18px}.vik-dialog-title{gap:12px}.vik-badge{width:56px;min-width:56px;height:56px;border-radius:18px;font-size:16px}.vik-modal-grid{grid-template-columns:1fr}.vik-kv{grid-template-columns:1fr}.layer::after{display:none}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="seal"></div><div><h1>VIK 2050</h1><small>Vietnamese Intelligence Kernel</small></div></div>
+    <input class="search" id="search" placeholder="Tìm VIK, VLIC, VSR, NER, AMR, DPO..." />
+    <div class="pill-row"><span class="chip">Open Kernel</span><span class="chip">CC BY 4.0</span><span class="chip">API First</span></div>
+    <nav class="nav" id="nav">
+      <a href="#home"><span class="dot"></span>Trang chủ</a>
+      <a href="#vision"><span class="dot"></span>Tầm nhìn VIK</a>
+      <a href="#stack"><span class="dot"></span>15 tầng Kernel</a>
+      <a href="#framework"><span class="dot"></span>Khung kiến trúc số</a>
+      <a href="#vlic"><span class="dot"></span>VLIC & CVNSS4.0</a>
+      <a href="#grammar"><span class="dot"></span>24 mục ngữ pháp</a>
+      <a href="#llm"><span class="dot"></span>LLM 11 bước</a>
+      <a href="#knowledge"><span class="dot"></span>Tri thức & bản thể</a>
+      <a href="#ethnic"><span class="dot"></span>54 dân tộc</a>
+      <a href="#web3"><span class="dot"></span>Web3 Trust</a>
+      <a href="#apps"><span class="dot"></span>Ứng dụng</a>
+      <a href="#roadmap"><span class="dot"></span>Lộ trình 2050</a>
+      <a href="#resources"><span class="dot"></span>Tài nguyên</a>
+      <a href="#contact"><span class="dot"></span>Liên hệ</a>
+    </nav>
+    <div class="note"><b>Định nghĩa nhanh</b><br/>VIK là kernel tri thức tiếng Việt: nơi các agent, chatbot, search engine, IME, ASR/TTS, RAG và hệ thống công vụ có thể dùng chung một lõi biểu diễn, suy luận, kiểm chứng và vận hành ngữ nghĩa tiếng Việt.</div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <div class="crumb">VIK 2050 · VLIC · CVNSS4.0 · BilaKey · Vietnamese NLP/LLM Infrastructure</div>
+      <div class="top-actions"><a class="btn" href="#stack">Xem 15 tầng</a><a class="btn primary" href="#contact">Tham gia phát triển</a></div>
+    </header>
+
+    <main>
+      <section class="hero searchable" id="home">
+        <div class="kicker">𡨸 · 國語 · VIK 2050 · Kernel tri thức tiếng Việt</div>
+        <h2><span class="gradient">Vietnamese Intelligence Kernel</span><br/>lõi suy luận chung cho hệ sinh thái AI tiếng Việt.</h2>
+        <p class="lead">VIK không chỉ là một website, một bộ gõ hay một mô hình LLM. VIK là ý tưởng về một <strong>kernel tri thức tiếng Việt</strong>: tầng lõi để chuẩn hóa chữ, âm tiết, từ, câu, ngữ nghĩa, tri thức, bản thể học, độ tin cậy, giao thức tác tử và mạng nhận thức tiếng Việt đến năm 2050.</p>
+        <div class="hero-grid">
+          <div class="card searchable"><h3>Tuyên ngôn thiết kế</h3><p>VIK đặt VLIC làm lõi ngôn ngữ, CVNSS4.0 làm IR nhập liệu/truy vết, BilaKey làm cổng nhập liệu, VKG/VOR làm mạng tri thức, VTR làm registry độ tin cậy và VCP/VAI làm giao thức tác tử. Tất cả đi theo tinh thần: <strong>Data Centric, API First, AI First, Security by Design, Open Standard, dùng chung nhưng có chủ quyền dữ liệu.</strong></p><div class="stat-grid"><div class="stat"><b>15</b><span>tầng VIK stack</span></div><div class="stat"><b>24</b><span>mục ngữ pháp máy hiểu</span></div><div class="stat"><b>54</b><span>dân tộc & ngôn ngữ số</span></div><div class="stat"><b>2050</b><span>mốc kernel trưởng thành</span></div></div></div>
+          <div class="card searchable"><h3>VIK trong một câu</h3><p>Nếu Shannon có <strong>bit</strong>, nếu Linux có <strong>kernel</strong>, nếu Web3 có <strong>provenance</strong>, thì VIK hướng tới trở thành <strong>kernel biểu diễn – suy luận – kiểm chứng – vận hành tri thức tiếng Việt</strong>.</p><div class="codebox" style="margin-top:14px">Input: "Tôi thích học AI"
+VSR:
+{
+  "actor": "tôi",
+  "predicate": "thích",
+  "object": "học AI",
+  "intent": "self_expression",
+  "language": "vi-VN",
+  "trust": "traceable"
+}</div></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="vision">
+        <div class="section-head"><div><p class="eyebrow">01 · Vision</p><h2>VIK: từ hạ tầng ngôn ngữ đến hạ tầng nhận thức tiếng Việt</h2><p class="subtitle">VLIC xử lý tiếng Việt đúng. VIK đi xa hơn: biểu diễn ý nghĩa, liên kết tri thức, kiểm chứng nguồn, điều phối agent và biến tri thức tiếng Việt thành tài sản dùng chung cho xã hội số.</p></div></div>
+        <div class="grid">
+          <div class="mini searchable"><h3>Kernel tri thức</h3><p>Tập hợp API, schema, ontology, graph, registry và protocol để mọi ứng dụng AI tiếng Việt nói cùng một “ngôn ngữ lõi”.</p><span class="tag">semantic kernel</span><span class="tag">operating semantics</span></div>
+          <div class="mini searchable"><h3>Không thay thế Unicode</h3><p>Unicode vẫn là chuẩn lưu trữ/hiển thị. CVNSS4.0 là IR nhập liệu, trace, test, augmentation và bridge giữa người dùng – IME – AI.</p><span class="tag">Unicode NFC</span><span class="tag">CVNSS4.0 IR</span></div>
+          <div class="mini searchable"><h3>Open-source, phi lợi nhuận</h3><p>Dự án mở để lập trình viên, nhà nghiên cứu, giáo dục, cộng đồng ngôn ngữ cùng tham khảo, fork, nâng cấp và xây ứng dụng.</p><span class="tag">CC BY 4.0</span><span class="tag">open standard</span></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="stack">
+        <div class="section-head"><div><p class="eyebrow">02 · Kernel Stack</p><h2>15 tầng VIK: từ ký tự đến mạng nhận thức</h2><p class="subtitle">Danh sách người dùng đưa ra có 14 stack vận hành và một tầng capstone VIK. Bản chuẩn hóa dưới đây giữ toàn bộ ý tưởng, đồng thời đặt lại thứ tự phụ thuộc từ thấp lên cao.</p></div></div>
+        <div class="stack-wrap">
+          <div class="stack" id="stackCards">
+            <div class="layer searchable" data-vik="VES" role="button" tabindex="0" aria-label="Mở chi tiết tầng VES"><div class="layer-code">VES</div><div><h4>Vietnamese Encoding System</h4><p>Tầng mã hóa: Unicode tiếng Việt, font, chuẩn dấu thanh, ký tự lịch sử, Hán-Nôm, bộ gõ, legacy conversion.</p></div></div>
+            <div class="layer searchable" data-vik="VLIC" role="button" tabindex="0" aria-label="Mở chi tiết tầng VLIC"><div class="layer-code">VLIC</div><div><h4>Vietnamese Language Infrastructure Core</h4><p>Tầng ngôn ngữ: chuẩn hóa chính tả, tách từ, POS, phương ngữ, ASR/TTS normalization, CVNSS4.0 IR.</p></div></div>
+            <div class="layer searchable" data-vik="VSR" role="button" tabindex="0" aria-label="Mở chi tiết tầng VSR"><div class="layer-code">VSR</div><div><h4>Vietnamese Semantic Representation</h4><p>Tầng biểu diễn ngữ nghĩa: predicate-argument, event, intent, frame, AMR-like representation cho tiếng Việt.</p></div></div>
+            <div class="layer searchable" data-vik="VOR" role="button" tabindex="0" aria-label="Mở chi tiết tầng VOR"><div class="layer-code">VOR</div><div><h4>Vietnamese Ontology Repository</h4><p>Tầng bản thể: hệ khái niệm Việt Nam, hành chính, văn hóa, nghi lễ, pháp lý, miền tri thức và quan hệ loại-thuộc.</p></div></div>
+            <div class="layer searchable" data-vik="VKG" role="button" tabindex="0" aria-label="Mở chi tiết tầng VKG"><div class="layer-code">VKG</div><div><h4>Vietnamese Knowledge Graph</h4><p>Tầng tri thức: Nguyễn Du, Truyện Kiều, Hà Nội, địa danh, nhân vật, tổ chức, sự kiện, văn bản, quan hệ.</p></div></div>
+            <div class="layer searchable" data-vik="VCC" role="button" tabindex="0" aria-label="Mở chi tiết tầng VCC"><div class="layer-code">VCC</div><div><h4>Vietnamese Cultural Corpus</h4><p>Tầng văn hóa: thành ngữ, tục ngữ, ca dao, văn học, Hán Nôm, văn bản lịch sử, diễn ngôn dân gian.</p></div></div>
+            <div class="layer searchable" data-vik="VTR" role="button" tabindex="0" aria-label="Mở chi tiết tầng VTR"><div class="layer-code">VTR</div><div><h4>Vietnamese Trust Registry</h4><p>Tầng tin cậy: claim, evidence, provenance, citation, license, source ranking, factuality, audit trail.</p></div></div>
+            <div class="layer searchable" data-vik="VCI" role="button" tabindex="0" aria-label="Mở chi tiết tầng VCI"><div class="layer-code">VCI</div><div><h4>Vietnamese Cognitive Infrastructure</h4><p>Tầng nhận thức: ý định, niềm tin, lập luận, mục tiêu, thái độ, ngữ dụng, suy luận theo bối cảnh xã hội Việt Nam.</p></div></div>
+            <div class="layer searchable" data-vik="VCP" role="button" tabindex="0" aria-label="Mở chi tiết tầng VCP"><div class="layer-code">VCP</div><div><h4>Vietnamese Cognitive Protocol</h4><p>Tầng giao thức agent: request, task, memory, document, context, policy; tương thích tư duy MCP/A2A/ACP.</p></div></div>
+            <div class="layer searchable" data-vik="VAI" role="button" tabindex="0" aria-label="Mở chi tiết tầng VAI"><div class="layer-code">VAI</div><div><h4>Vietnamese Agent Interface</h4><p>Tầng giao diện AI: chuẩn giao tiếp giữa người, AI, robot, chuyên gia, dịch vụ công, IME, RAG và voicebot.</p></div></div>
+            <div class="layer searchable" data-vik="VOS" role="button" tabindex="0" aria-label="Mở chi tiết tầng VOS"><div class="layer-code">VOS</div><div><h4>Vietnamese Operating Semantics</h4><p>Tầng hệ điều hành ngữ nghĩa: mọi ứng dụng dùng cùng một lõi ngữ nghĩa, policy, reasoning, trace và trust.</p></div></div>
+            <div class="layer searchable" data-vik="VCN" role="button" tabindex="0" aria-label="Mở chi tiết tầng VCN"><div class="layer-code">VCN</div><div><h4>Vietnamese Cognitive Network</h4><p>Mạng nhận thức: không chỉ gửi dữ liệu, mà gửi ý nghĩa, claim, ontology, context, evidence và hành động.</p></div></div>
+            <div class="layer searchable" data-vik="VDS" role="button" tabindex="0" aria-label="Mở chi tiết tầng VDS"><div class="layer-code">VDS</div><div><h4>Vietnamese Data Space</h4><p>Không gian dữ liệu: corpus, dữ liệu chính phủ, học thuật, văn hóa, doanh nghiệp, ASR/TTS, 54 dân tộc.</p></div></div>
+            <div class="layer searchable" data-vik="VML" role="button" tabindex="0" aria-label="Mở chi tiết tầng VML"><div class="layer-code">VML</div><div><h4>Vietnamese Meta Language</h4><p>Siêu ngôn ngữ: mô tả luật, tri thức, quy trình, logic, schema, ontology bằng cú pháp chuẩn.</p></div></div>
+            <div class="layer searchable" data-vik="VIK" role="button" tabindex="0" aria-label="Mở chi tiết tầng VIK"><div class="layer-code">VIK</div><div><h4>Vietnamese Intelligence Kernel</h4><p>Tầng capstone: lõi suy luận chung cho agent, chatbot, search engine, trợ lý số, công vụ số và AI tiếng Việt.</p></div></div>
+          </div>
+          <div class="card searchable"><h3>Cách đọc stack</h3><p>Nhấn vào từng tầng để mở cửa sổ chi tiết: mục tiêu, nhiệm vụ, kết quả dự kiến và vai trò CVNSS4.0. VIK không yêu cầu mọi ứng dụng phải dùng đủ 15 tầng ngay lập tức. Một bộ gõ có thể bắt đầu từ VES + VLIC + CVNSS4.0. Một chatbot RAG cần VLIC + VSR + VTR + VKG. Một trợ lý công vụ cần thêm VCP, VAI, VOS, governance và audit.</p><div class="codebox" style="margin-top:14px">VES → VLIC → VSR → VOR/VKG/VCC → VTR → VCI → VCP/VAI → VOS → VCN/VDS/VML → VIK</div><p style="margin-top:14px">Nguyên tắc: <strong>chữ đúng → từ đúng → nghĩa đúng → tri thức đúng → nguồn đúng → hành động đúng</strong>.</p></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="framework">
+        <div class="section-head"><div><p class="eyebrow">03 · Digital Architecture</p><h2>Khung kiến trúc số dành cho Kernel tri thức tiếng Việt</h2><p class="subtitle">Bám tinh thần hạ tầng số quốc gia: thiết kế theo lớp, dữ liệu dùng chung, API First, AI First, Security by Design, Open Standard, Cloud/Edge ready và đo lường bằng KPI.</p></div></div>
+        <div class="architecture-map">
+          <div class="plane searchable"><h3>Plane A — Input & Encoding</h3><p>BilaKey, keyboard, voice/ASR, OCR, document, subtitle, API, legacy encoding, Hán-Nôm, ngôn ngữ dân tộc.</p><div class="flow"><span>Unicode NFC</span><span>CVNSS4.0</span><span>ASR/OCR noise</span><span>Hán Nôm</span></div></div>
+          <div class="plane searchable"><h3>Plane B — Linguistic & Semantic Core</h3><p>VLIC chuẩn hóa tiếng Việt, phân tích âm tiết/từ/câu; VSR biến câu thành biểu diễn ngữ nghĩa máy hiểu.</p><div class="flow"><span>segmentation</span><span>POS</span><span>dependency</span><span>semantic role</span><span>AMR-like</span></div></div>
+          <div class="plane searchable"><h3>Plane C — Knowledge, Ontology & Trust</h3><p>VKG + VOR + VCC + VTR biến dữ liệu thành tri thức có nguồn gốc, bản thể, bối cảnh văn hóa và độ tin cậy.</p><div class="flow"><span>knowledge graph</span><span>ontology</span><span>provenance</span><span>evidence</span></div></div>
+          <div class="plane searchable"><h3>Plane D — Agent Protocol & Operating Semantics</h3><p>VCP, VAI, VOS cung cấp giao thức tác tử, policy, memory, tool-use, RAG, task routing và kiểm soát hành vi.</p><div class="flow"><span>MCP-compatible</span><span>agent interface</span><span>policy</span><span>trace</span></div></div>
+          <div class="plane searchable"><h3>Plane E — Application, Governance & Feedback</h3><p>Ứng dụng, dashboard, feedback, A/B test, human review, benchmark, model registry và vòng cải tiến liên tục.</p><div class="flow"><span>evaluation</span><span>guardrails</span><span>feedback loop</span><span>open API</span></div></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="vlic">
+        <div class="section-head"><div><p class="eyebrow">04 · VLIC · CVNSS4.0 · BilaKey</p><h2>VLIC là lõi ngôn ngữ, CVNSS4.0 là IR, BilaKey là cổng nhập liệu</h2></div></div>
+        <div class="grid-2">
+          <div class="card searchable"><h3>VLIC Core</h3><p>VLIC xử lý deterministic: Unicode Normalize, CVNSS4.0 Encode/Decode, syllable parser, tokenizer, word segmentation, dictionary/trie/FST, spell repair, named entity protection, code-switching và trace explain.</p><span class="tag">ICU-like</span><span class="tag">spaCy-like</span><span class="tag">Vietnamese-first</span></div>
+          <div class="card searchable"><h3>CVNSS4.0 & BilaKey</h3><p>CVNSS4.0 không thay chữ Quốc ngữ. Nó là lớp IR ASCII để nhập nhanh, sinh dữ liệu SFT/DPO, kiểm thử, trace và bridge giữa người dùng với LLM. BilaKey là sản phẩm IME để đưa IR đó vào thực tế.</p><span class="tag">IME</span><span class="tag">typing alignment</span><span class="tag">traceable IR</span></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="grammar">
+        <div class="section-head"><div><p class="eyebrow">05 · Grammar Intelligence Map</p><h2>24 mục ngữ pháp tiếng Việt cho máy hiểu</h2><p class="subtitle">Từ chữ, âm tiết, từ, câu đến diễn ngôn, ASR/TTS, LLM và đạo đức AI. Dùng bộ lọc để xem theo nhóm chuyên môn.</p></div></div>
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="all">Tất cả</button>
+          <button class="filter" data-filter="orthography">Chữ & mã hóa</button>
+          <button class="filter" data-filter="phonology">Âm tiết & giọng nói</button>
+          <button class="filter" data-filter="lexical">Từ & từ vựng</button>
+          <button class="filter" data-filter="syntax">Câu & ngữ nghĩa</button>
+          <button class="filter" data-filter="discourse">Diễn ngôn & ngữ dụng</button>
+          <button class="filter" data-filter="llmvoice">LLM · ASR · TTS · Ethics</button>
+        </div>
+        <div class="grammar-grid" id="grammarGrid"></div>
+      </section>
+
+      <section class="section searchable" id="llm">
+        <div class="section-head"><div><p class="eyebrow">06 · LLM Pipeline Mapping</p><h2>So sánh 11 bước huấn luyện LLM với VIK/VLIC</h2></div></div>
+        <div class="table-wrap searchable"><table><thead><tr><th>#</th><th>LLM Pipeline</th><th>VIK/VLIC tương ứng</th><th>Khác biệt chiến lược</th></tr></thead><tbody>
+          <tr><td>1</td><td>Raw data collection</td><td>VDS + VCC + VES</td><td>Không chỉ web crawl: cần corpus văn hóa, Hán-Nôm, phương ngữ, dân tộc, công vụ.</td></tr>
+          <tr><td>2</td><td>Cleaning & normalization</td><td>VLIC + VES</td><td>Chuẩn hóa Unicode, dấu thanh, âm tiết, lỗi OCR/ASR, CVNSS4.0.</td></tr>
+          <tr><td>3</td><td>Tokenizer training</td><td>VLIC tokenizer + syllable-aware BPE</td><td>Không để BPE cắt phá âm tiết/dấu; cần tokenization hiểu tiếng Việt.</td></tr>
+          <tr><td>4</td><td>Pre-training</td><td>VDS → Foundation models</td><td>Học chữ/ngôn ngữ chưa đủ; cần metadata vùng, thời, nguồn, license.</td></tr>
+          <tr><td>5</td><td>Base model</td><td>Vietnamese base model</td><td>Base model phải nối được với VLIC/VSR/VKG qua API.</td></tr>
+          <tr><td>6</td><td>SFT data creation</td><td>VLIC Data Factory + VSR</td><td>Sinh instruction có trace, persona, CVNSS input, voice script, domain context.</td></tr>
+          <tr><td>7</td><td>SFT</td><td>VIK alignment</td><td>Dạy mô hình trả lời đúng tiếng Việt, đúng vai xã hội, đúng văn hóa.</td></tr>
+          <tr><td>8</td><td>DPO/RLHF/RLAIF</td><td>VTR + VCI + DPO datasets</td><td>Preference phải xét độ đúng nguồn, lịch sự, vùng miền, pháp lý, an toàn.</td></tr>
+          <tr><td>9</td><td>Evaluation</td><td>VIK Benchmark Gate</td><td>Đo dấu thanh, NER Việt, hallucination, regional fairness, ASR/TTS robustness.</td></tr>
+          <tr><td>10</td><td>Serving</td><td>VAI + VCP + VOS Runtime</td><td>Agent dùng tool, RAG, policy, guardrails, output validator, trace logger.</td></tr>
+          <tr><td>11</td><td>Feedback loop</td><td>VIK continuous improvement</td><td>Lỗi thật quay về corpus, benchmark, DPO, ontology và registry độ tin cậy.</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="section searchable" id="knowledge">
+        <div class="section-head"><div><p class="eyebrow">07 · Knowledge Layer</p><h2>Từ văn bản sang mạng tri thức: VSR · VKG · VOR · VTR</h2></div></div>
+        <div class="grid-4">
+          <div class="mini searchable"><h3>VSR</h3><p>Biểu diễn ngữ nghĩa: frame, event, role, predicate-argument, intent, polarity, modality.</p></div>
+          <div class="mini searchable"><h3>VKG</h3><p>Graph tri thức liên kết người, địa danh, văn bản, tổ chức, sự kiện, khái niệm Việt Nam.</p></div>
+          <div class="mini searchable"><h3>VOR</h3><p>Ontology cho hành chính, văn hóa, pháp lý, giáo dục, y tế, nông nghiệp, địa lý.</p></div>
+          <div class="mini searchable"><h3>VTR</h3><p>Registry nguồn gốc, giấy phép, bằng chứng, độ tin cậy, trích dẫn và kiểm chứng claim.</p></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="ethnic">
+        <div class="section-head"><div><p class="eyebrow">08 · 54 dân tộc & ngôn ngữ số</p><h2>Chuẩn hóa không có nghĩa là đồng hóa</h2><p class="subtitle">VIK coi tiếng Việt chuẩn là trục liên thông quốc gia, đồng thời bảo tồn và số hóa ngôn ngữ dân tộc theo mô hình corpus, từ điển, ASR/TTS, chữ viết, mapping và quyền cộng đồng.</p></div></div>
+        <div class="grid">
+          <div class="mini searchable"><h3>Community-first</h3><p>Dữ liệu ngôn ngữ dân tộc phải có sự tham gia của cộng đồng, ghi rõ nguồn, quyền sử dụng và điều kiện chia sẻ.</p></div>
+          <div class="mini searchable"><h3>Multilingual bridge</h3><p>Mỗi ngôn ngữ có lexicon, morphology, orthography riêng; VIK đóng vai trò bridge sang tiếng Việt chuẩn và tri thức số.</p></div>
+          <div class="mini searchable"><h3>Speech-first</h3><p>Nhiều ngôn ngữ ưu tiên voice corpus, ASR/TTS, câu mẫu, từ vựng sinh hoạt hơn là văn bản dài.</p></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="web3">
+        <div class="section-head"><div><p class="eyebrow">09 · Web3 Provenance</p><h2>Độ tin cậy, quyền tác giả và nguồn gốc dữ liệu</h2></div></div>
+        <div class="grid-2">
+          <div class="card searchable"><h3>Trust-by-design</h3><p>VIK không chỉ sinh câu trả lời. Mọi dữ liệu, mô hình, corpus, ontology, claim, trích dẫn và bản sửa đổi cần có hash, license, version, provenance và audit trail.</p><span class="tag">W3C PROV</span><span class="tag">DID/VC</span><span class="tag">IPFS-ready</span><span class="tag">SPDX</span></div>
+          <div class="card searchable"><h3>Public Infrastructure Offering 2050</h3><p>Lõi VIK/VLIC giữ tinh thần phi lợi nhuận, mã nguồn mở; hệ sinh thái sản phẩm/dịch vụ có thể phát triển theo mô hình spin-off, quỹ cộng đồng, foundation, public infrastructure offering hoặc IPO-ready cho các pháp nhân thương mại vệ tinh.</p></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="apps">
+        <div class="section-head"><div><p class="eyebrow">10 · Applications</p><h2>Ứng dụng chiến lược của VIK</h2></div></div>
+        <div class="grid">
+          <div class="mini searchable"><h3>BilaKey AI</h3><p>IME hiểu CVNSS4.0, Telex/VNI, không dấu, sửa lỗi, gợi ý theo ngữ cảnh, học từ người dùng có kiểm soát quyền riêng tư.</p></div>
+          <div class="mini searchable"><h3>Trợ lý công vụ</h3><p>RAG + VTR + VOR để trả lời văn bản hành chính, dịch vụ công, biểu mẫu, quy trình, dashboard.</p></div>
+          <div class="mini searchable"><h3>Voicebot vùng miền</h3><p>ASR/TTS hiểu giọng Bắc-Trung-Nam, tiếng địa phương, xưng hô, ngắt nghỉ, tên riêng.</p></div>
+          <div class="mini searchable"><h3>AI giáo dục</h3><p>Giảng giải tiếng Việt, lịch sử, văn hóa, ngữ pháp, Hán-Nôm, kỹ năng số, bình dân học vụ số.</p></div>
+          <div class="mini searchable"><h3>Search tri thức Việt</h3><p>Tìm kiếm theo nghĩa, không chỉ từ khóa; liên kết entity, graph, source, evidence và timeline.</p></div>
+          <div class="mini searchable"><h3>Media & dubbing</h3><p>Lồng tiếng, phụ đề, voice style, nhân vật Việt, kịch bản phim/game/nhạc theo persona và văn hóa.</p></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="roadmap">
+        <div class="section-head"><div><p class="eyebrow">11 · Roadmap</p><h2>Lộ trình VIK 2026–2050</h2></div></div>
+        <div class="timeline">
+          <div class="mile searchable"><div class="year">2026–2028</div><div><h3>Foundation</h3><p>VLIC Core, VES, CVNSS4.0 IR, BilaKey, 24 grammar benchmark, initial corpus bank, API docs, GitHub Pages portal.</p></div></div>
+          <div class="mile searchable"><div class="year">2029–2032</div><div><h3>Semantic Layer</h3><p>VSR, VOR, VKG bản đầu; alignment dataset, DPO benchmark, VTR registry, RAG assistant mẫu.</p></div></div>
+          <div class="mile searchable"><div class="year">2033–2038</div><div><h3>Cognitive Agent Network</h3><p>VCP/VAI, agent protocols, voice/robot interfaces, 54 dân tộc corpus, Web3 provenance, public governance.</p></div></div>
+          <div class="mile searchable"><div class="year">2039–2045</div><div><h3>Operating Semantics</h3><p>VOS runtime, national knowledge graph interoperability, cross-domain reasoning, trustworthy AI dashboards.</p></div></div>
+          <div class="mile searchable"><div class="year">2046–2050</div><div><h3>VIK Kernel Maturity</h3><p>Kernel tri thức tiếng Việt ổn định, API tương thích dài hạn, ecosystem spin-offs, public infrastructure offering / IPO-ready satellite ventures.</p></div></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="resources">
+        <div class="section-head"><div><p class="eyebrow">12 · Resources</p><h2>Tài nguyên tham khảo cho VIK/VLIC</h2></div></div>
+        <div class="grid">
+          <div class="mini searchable"><h3>Chuẩn & i18n</h3><p>Unicode, ICU, CLDR, W3C i18n, OpenType, normalization, font fallback, Hán-Nôm encoding.</p></div>
+          <div class="mini searchable"><h3>NLP classical</h3><p>Universal Dependencies, Penn Treebank, WordNet, FrameNet, VerbNet, PropBank, SemLink, AMR.</p></div>
+          <div class="mini searchable"><h3>LLM & alignment</h3><p>SFT, DPO, RLHF/RLAIF, PEFT/LoRA, evaluation, hallucination, factuality, safety, trust registry.</p></div>
+          <div class="mini searchable"><h3>Vietnamese tools</h3><p>VnCoreNLP, RDRSegmenter, underthesea, PhoBERT, Vietnamese UD, Nemotron-Personas-Vietnam.</p></div>
+          <div class="mini searchable"><h3>Voice & multimodal</h3><p>Common Voice, FLEURS, Whisper, ESPnet, TTS, OCR, subtitle, dubbing, multimodal IE.</p></div>
+          <div class="mini searchable"><h3>Web3 & provenance</h3><p>CC BY 4.0, SPDX, W3C PROV, DID/VC, IPFS, Zenodo, dataset versioning, citation graph.</p></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="contact">
+        <div class="section-head"><div><p class="eyebrow">13 · Contact & License</p><h2>Liên hệ, quyền mở và lời mời cộng đồng</h2></div></div>
+        <div class="contact">
+          <div class="contact-card searchable"><h3>Long Ngo</h3><p><strong>Trưởng team Bilacore</strong><br/>Kỹ sư trưởng và Founder BilaKey.com<br/>Người theo đuổi đam mê sáng tạo với tiếng Việt.</p><p style="margin-top:14px"><strong>Email:</strong> <a href="mailto:chuvnsongsong@gmail.com">chuvnsongsong@gmail.com</a></p><p style="margin-top:12px"><strong>Mission:</strong> Xây dựng VIK/VLIC như nguồn cảm hứng mở để mọi lập trình viên, nhà nghiên cứu, giáo viên và cộng đồng có thể phát triển nâng cấp hoặc tham khảo.</p></div>
+          <div class="contact-card searchable"><h3>Creative Commons & First Publication Rights</h3><p>Nội dung cấp phép theo <strong>Creative Commons Attribution 4.0 International (CC BY 4.0)</strong>. Cho phép Share và Adapt cho mọi mục đích, kể cả thương mại, với điều kiện ghi công, dẫn link giấy phép và đánh dấu nếu có sửa đổi.</p><div class="license-list" style="margin-top:14px"><div class="mini"><h3>Share</h3><p>Sao chép, phân phối qua mọi định dạng/phương tiện.</p></div><div class="mini"><h3>Adapt</h3><p>Sửa, biến đổi, sáng tạo trên nền tác phẩm.</p></div><div class="mini"><h3>Attribution</h3><p>Ghi tên tác giả, link giấy phép, nêu thay đổi.</p></div></div></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><b>VIK 2050</b> · Vietnamese Intelligence Kernel · VLIC · CVNSS4.0 · BilaKey · Open-source inspiration for Vietnamese AI.</footer>
+  </div>
+</div>
+
+<div class="vik-modal" id="vikLayerModal" aria-hidden="true">
+  <div class="vik-dialog" role="dialog" aria-modal="true" aria-labelledby="vikModalTitle">
+    <div class="vik-dialog-head">
+      <div class="vik-dialog-title">
+        <div class="vik-badge" id="vikModalCode">VIK</div>
+        <div>
+          <h2 id="vikModalTitle">Vietnamese Intelligence Kernel</h2>
+          <p class="sub" id="vikModalSub">Chi tiết tầng kiến trúc.</p>
+        </div>
+      </div>
+      <button class="vik-close" id="vikModalClose" aria-label="Đóng">&times;</button>
+    </div>
+    <div class="vik-dialog-body" id="vikModalBody"></div>
+  </div>
+</div>
+
+<script>
+
+const vikLayerDetails = {"VES": {"title": "Vietnamese Encoding System", "sub": "Tầng mã hóa: chữ đúng trước khi máy hiểu đúng.", "goal": "Thiết lập nền tảng mã hóa thống nhất cho tiếng Việt, Hán Nôm, dấu thanh, font, bộ gõ và dữ liệu lịch sử; mọi dữ liệu vào VIK phải chuyển về dạng chuẩn, có thể kiểm thử, có trace.", "tasks": ["Chuẩn hóa Unicode NFC/NFD/NFKC, ký tự dựng sẵn/tổ hợp và ký tự đặc biệt.", "Quản lý dấu thanh, biến thể chính tả, font fallback, Hán Nôm, tên riêng, legacy encoding.", "Định nghĩa đường vào/ra cho CVNSS4.0: ASCII input/IR nhưng đầu ra lưu trữ là Unicode chuẩn.", "Bảo vệ email, URL, mã nguồn, công thức, mã định danh khi chuyển đổi."], "expected": ["Bộ chuẩn VES-STD cho mã hóa tiếng Việt.", "Corpus song song Unicode ↔ CVNSS4.0.", "Bộ kiểm thử lỗi dấu, lỗi font, lỗi chuẩn hóa.", "API normalize/encode/decode/validate có chứng nhận."], "cvnss": "CVNSS4.0 đóng vai trò IR nhập liệu và trace: người dùng có thể gõ dạng ASCII; VES bảo đảm kết quả cuối quay về Unicode tiếng Việt chuẩn, không tạo bảng mã cạnh tranh.", "artifacts": "unicode_normalizer · cvnss_codec · tone_validator · legacy_converter · font_registry", "metrics": "Unicode accuracy · tone placement accuracy · round-trip rate · protected-token precision", "tags": ["Unicode", "CVNSS4.0", "Hán Nôm", "NFC", "Font"]}, "VLIC": {"title": "Vietnamese Language Infrastructure Core", "sub": "Tầng ngôn ngữ: lõi xử lý tiếng Việt deterministic.", "goal": "Xây dựng lõi hạ tầng ngôn ngữ dùng chung cho bộ gõ, NLP, ASR/TTS, OCR, RAG và LLM tiếng Việt; biến văn bản nhiễu thành chuỗi tiếng Việt chuẩn, tách được âm tiết, từ, câu và giải thích được từng bước.", "tasks": ["Phân tích âm tiết: âm đầu, âm đệm, nguyên âm, âm cuối, thanh điệu.", "Tokenization, word segmentation, POS, dictionary/trie/FST, spell repair.", "Nhận diện input Telex/VNI/no-accent/CVNSS4.0 và chuyển về Unicode chuẩn.", "Sinh trace giải thích: vì sao raw input được chuyển thành output."], "expected": ["VLIC Core C/Rust/JS/WASM.", "API segmentation/POS/NER/trace.", "Bộ benchmark 24 vấn đề ngữ pháp máy hiểu.", "Engine BilaKey dùng chung cùng chatbot/voicebot."], "cvnss": "CVNSS4.0 là luồng IR chính trong VLIC: từ raw keystroke → CVNSS trace → Unicode → NLP feature. Nhờ vậy BilaKey và LLM dùng chung một nguồn sự thật.", "artifacts": "syllable_parser · word_segmenter · pos_tagger · spell_repair · trace_explain", "metrics": "Segmentation F1 · POS accuracy · CER/WER repair · trace coverage", "tags": ["Tokenizer", "Syllable", "FST", "BilaKey", "Trace"]}, "VSR": {"title": "Vietnamese Semantic Representation", "sub": "Tầng biểu diễn ngữ nghĩa: từ câu tiếng Việt đến cấu trúc máy hiểu.", "goal": "Biến câu tiếng Việt thành biểu diễn có cấu trúc: actor, action, object, time, location, modality, polarity, intent, event và vai nghĩa để agent, RAG, KG và LLM cùng hiểu một cách nhất quán.", "tasks": ["Semantic role labeling cho động từ tiếng Việt, bao gồm bị/được và câu khuyết chủ ngữ.", "Frame semantics, event schema, AMR-like graph cho tiếng Việt.", "Chuẩn hóa đại từ, tham chiếu, thực thể và quan hệ câu.", "Tạo cặp dữ liệu Unicode/CVNSS4.0 → representation."], "expected": ["VSR JSON schema cho câu tiếng Việt.", "Bộ chuyển câu sang frame/graph.", "Dataset role/event tiếng Việt có trace.", "Bộ kiểm thử ambiguity và WSD."], "cvnss": "CVNSS4.0 giúp bảo toàn thông tin âm tiết/dấu khi input nhiễu; VSR dùng output Unicode và trace CVNSS để giảm sai nghĩa do lỗi gõ hoặc mất dấu.", "artifacts": "semantic_frame · event_graph · SRL_dataset · intent_schema", "metrics": "SRL F1 · event extraction F1 · WSD accuracy · intent accuracy", "tags": ["AMR", "SRL", "Event", "Intent", "Frame"]}, "VOR": {"title": "Vietnamese Ontology Repository", "sub": "Tầng bản thể học: hệ khái niệm Việt Nam có quan hệ rõ ràng.", "goal": "Xây dựng kho bản thể mô tả khái niệm, cấp bậc và quan hệ Việt Nam: xã-huyện-tỉnh, đình-chùa-miếu-đền, dân tộc-ngôn ngữ, pháp luật-hành chính, văn hóa-lịch sử, ngành nghề và địa danh.", "tasks": ["Định nghĩa lớp, thuộc tính, quan hệ và ràng buộc theo OWL/RDF/JSON-LD.", "Liên kết khái niệm từ văn bản, CVNSS input và thực thể trong VKG.", "Quản lý đồng nghĩa, biến thể phương ngữ, Hán Việt, Nôm và thuật ngữ chuyên ngành.", "Cung cấp ontology cho RAG, semantic search và agent planning."], "expected": ["Vietnamese Ontology Core v1.", "Bộ ontology hành chính, văn hóa, giáo dục, pháp lý.", "API concept lookup/linking.", "Mapping VSR → VOR → VKG."], "cvnss": "CVNSS4.0 không trực tiếp là ontology, nhưng cung cấp lớp chuẩn hóa input để các thuật ngữ có dấu/không dấu/CVNSS cùng quy về một concept ID.", "artifacts": "ontology_registry · concept_id · RDF/JSON-LD schema · synonym_map", "metrics": "Concept linking accuracy · ontology coverage · consistency checks", "tags": ["Ontology", "OWL", "RDF", "JSON-LD", "Concept ID"]}, "VKG": {"title": "Vietnamese Knowledge Graph", "sub": "Tầng tri thức: liên kết thực thể, sự kiện và nguồn chứng cứ.", "goal": "Tạo mạng tri thức tiếng Việt liên kết người, địa danh, tác phẩm, tổ chức, sự kiện, văn bản, sản phẩm, luật, dữ liệu công và văn hóa, dùng cho tìm kiếm, RAG, factuality và suy luận.", "tasks": ["NER, entity linking, relation extraction, event extraction từ corpus tiếng Việt.", "Liên kết với Wikidata/DBpedia/nguồn quốc gia khi phù hợp.", "Lưu provenance, license, timestamp và bằng chứng cho từng claim.", "Kết nối VSR graph với entity node trong VKG."], "expected": ["VKG public seed graph.", "Entity registry Việt Nam.", "Relation/event benchmark.", "RAG knowledge base có citation."], "cvnss": "CVNSS4.0 hỗ trợ tìm kiếm và nhập liệu thực thể theo dạng ASCII, giảm rào cản gõ dấu; VKG vẫn lưu canonical label bằng Unicode chuẩn.", "artifacts": "entity_linker · relation_extractor · event_index · claim_store", "metrics": "NER F1 · entity linking accuracy · relation F1 · citation precision", "tags": ["Knowledge Graph", "NER", "Entity Linking", "RAG", "Citation"]}, "VCC": {"title": "Vietnamese Cultural Corpus", "sub": "Tầng văn hóa: nơi LLM Việt học chiều sâu văn hóa.", "goal": "Tập hợp, chuẩn hóa và gắn nhãn nguồn tri thức văn hóa: ca dao, tục ngữ, thành ngữ, văn học, Hán Nôm, văn bản lịch sử, diễn ngôn dân gian, phương ngữ và ngôn ngữ dân tộc.", "tasks": ["Số hóa và chuẩn hóa văn bản văn hóa theo Unicode/CVNSS trace.", "Gắn nhãn thể loại, vùng miền, thời kỳ, tác giả, motif, thành ngữ.", "Tạo dataset SFT/DPO về giải thích văn hóa, dịch nghĩa, diễn giải, trích dẫn.", "Bảo tồn quyền nguồn, citation và CC/license metadata."], "expected": ["VCC Cultural Corpus v1.", "Kho thành ngữ/tục ngữ/ca dao máy đọc được.", "Bộ benchmark cultural alignment.", "Dataset voice/dubbing/literary style."], "cvnss": "CVNSS4.0 hỗ trợ lớp nhập liệu và đối chiếu cho văn bản nhiều biến thể chính tả; các văn bản văn hóa vẫn bảo tồn nguyên bản và bản chuẩn hóa song song.", "artifacts": "idiom_bank · proverb_graph · literary_corpus · cultural_style_dataset", "metrics": "Cultural QA accuracy · idiom detection F1 · citation coverage", "tags": ["Ca dao", "Tục ngữ", "Hán Nôm", "Culture", "Style"]}, "VTR": {"title": "Vietnamese Trust Registry", "sub": "Tầng độ tin cậy: biết câu nào có bằng chứng, câu nào chỉ là suy đoán.", "goal": "Thiết lập registry cho claim, nguồn gốc dữ liệu, bằng chứng, giấy phép, độ tin cậy, mức rủi ro và lịch sử chỉnh sửa; giảm ảo giác của LLM và tăng khả năng giải trình.", "tasks": ["Gán evidence level cho claim và câu trả lời.", "Quản lý provenance theo W3C PROV, license theo SPDX/CC, citation graph.", "Kiểm tra factuality, contradiction, outdated sources và bias nguồn.", "Tạo guardrail buộc agent dẫn nguồn khi trả lời lĩnh vực nhạy cảm."], "expected": ["Vietnamese Trust Registry API.", "Claim/evidence schema.", "Factuality benchmark tiếng Việt.", "Dashboard audit cho dataset/model."], "cvnss": "Trace CVNSS4.0 trở thành một phần provenance ở tầng input: hệ thống biết người dùng gõ gì, được chuyển thế nào, và output dựa trên dữ liệu nào.", "artifacts": "claim_registry · evidence_ranker · provenance_log · license_checker", "metrics": "Hallucination rate · citation precision · evidence recall · audit completeness", "tags": ["Trust", "Provenance", "Factuality", "Audit", "License"]}, "VCI": {"title": "Vietnamese Cognitive Infrastructure", "sub": "Tầng nhận thức: hiểu ý định, mục tiêu, ngữ dụng và bối cảnh xã hội.", "goal": "Mô hình hóa ý định, niềm tin, mục tiêu, thái độ, vai xã hội, phép lịch sự, hàm ý và lập luận để AI tiếng Việt không chỉ trả lời đúng chữ mà đúng người, đúng cảnh.", "tasks": ["Intent detection, speech act, politeness, sarcasm, indirect request.", "Persona/region/culture alignment dựa trên Nemotron-Personas-Vietnam và dữ liệu Việt.", "Lập luận nguyên nhân-hệ quả, điều kiện, mục tiêu và kế hoạch.", "Tạo cognitive state cho agent khi hội thoại dài."], "expected": ["VCI intent/pragmatics schema.", "Dataset hành vi ngôn từ tiếng Việt.", "Persona-aware response policy.", "Benchmark ngữ dụng và vai xã hội."], "cvnss": "CVNSS4.0 giúp hệ thống hiểu input đời thường, không dấu, gõ nhanh; VCI dùng trace này để không đánh đồng lỗi nhập liệu với ý định sai.", "artifacts": "intent_model · persona_policy · pragmatic_classifier · reasoning_templates", "metrics": "Intent F1 · politeness score · persona consistency · reasoning accuracy", "tags": ["Intent", "Pragmatics", "Persona", "Reasoning", "Culture"]}, "VCP": {"title": "Vietnamese Cognitive Protocol", "sub": "Tầng giao thức tác tử: agent trao đổi nhiệm vụ bằng schema tiếng Việt.", "goal": "Định nghĩa giao thức để AI-agent, công cụ, RAG, IME, voicebot và dịch vụ công trao đổi task, context, memory, policy, bằng chứng và output theo chuẩn có thể kiểm tra.", "tasks": ["Thiết kế message schema: request, document, context, tool, memory, trust, result.", "Chuẩn hóa tác vụ summarize, extract, verify, translate, convert CVNSS, search, plan.", "Tương thích tinh thần MCP/A2A/ACP nhưng có lớp ngữ nghĩa tiếng Việt.", "Gắn VTR để mỗi tác vụ có provenance và safety policy."], "expected": ["VCP JSON schema.", "Agent task registry.", "Tool-calling convention cho tiếng Việt.", "Inter-agent audit log."], "cvnss": "CVNSS4.0 được định nghĩa như một input-mode/tool trong VCP: agent có thể yêu cầu convert, trace, validate và repair trước khi suy luận.", "artifacts": "vcp_message.json · task_registry · tool_adapter · agent_log", "metrics": "Tool success rate · schema validation · task completion · traceability", "tags": ["Agent Protocol", "MCP-like", "Tool Calling", "Schema", "Audit"]}, "VAI": {"title": "Vietnamese Agent Interface", "sub": "Tầng giao diện AI: chuẩn giao tiếp giữa người, agent và hệ thống.", "goal": "Cung cấp giao diện thống nhất để con người, AI, robot, chuyên gia, IME, RAG, voicebot, dịch vụ công và ứng dụng doanh nghiệp tương tác bằng tiếng Việt có kiểm soát.", "tasks": ["Thiết kế UI/API cho chat, voice, document, keyboard, form, dashboard.", "Chuẩn hóa prompt template, response format, accessibility, multilingual support.", "Tích hợp BilaKey, ASR/TTS, OCR, RAG và feedback correction.", "Bảo đảm người dùng thấy được trace khi cần: input → hiểu → nguồn → kết quả."], "expected": ["VAI component library.", "Vietnamese prompt/interface guidelines.", "Human-in-the-loop review panel.", "Accessible UX cho 54 dân tộc và người yếu thế."], "cvnss": "BilaKey/CVNSS4.0 là gateway trong VAI: giúp nhập nhanh, giải thích chuyển mã và gửi dữ liệu sạch vào VLIC/VIK.", "artifacts": "agent_ui_kit · prompt_templates · feedback_widget · accessibility_patterns", "metrics": "Task UX success · correction rate · accessibility score · latency", "tags": ["UX", "Agent UI", "BilaKey", "Voice", "Accessibility"]}, "VOS": {"title": "Vietnamese Operating Semantics", "sub": "Tầng hệ điều hành ngữ nghĩa: policy, reasoning và memory dùng chung.", "goal": "Thiết lập lớp điều phối nghĩa cho mọi ứng dụng: semantic memory, policy, reasoning, trust, ontology, task routing, guardrails và shared context như một kernel API.", "tasks": ["Routing câu hỏi đến VLIC/VSR/VKG/VTR/tool phù hợp.", "Quản lý semantic cache, context window, memory và policy.", "Kiểm tra output trước khi xuất: factuality, tone, Unicode, safety, persona.", "Cung cấp API hệ điều hành ngữ nghĩa cho app và agent."], "expected": ["VOS runtime prototype.", "Semantic router.", "Policy engine.", "Shared memory/trust layer cho ứng dụng Việt."], "cvnss": "VOS coi CVNSS4.0 là một input representation chính thức; mọi output production đều được hậu xử lý về Unicode chuẩn và có thể xuất trace.", "artifacts": "semantic_router · policy_engine · memory_store · guardrail_runtime", "metrics": "Routing accuracy · policy pass rate · factuality · response consistency", "tags": ["Operating Semantics", "Router", "Policy", "Memory", "Guardrails"]}, "VCN": {"title": "Vietnamese Cognitive Network", "sub": "Mạng nhận thức: từ trao đổi dữ liệu sang trao đổi ý nghĩa.", "goal": "Xây dựng mạng tri thức nơi hệ thống không chỉ gửi file hay JSON, mà gửi meaning packet: claim, entity, intent, evidence, ontology, context, action và trust score.", "tasks": ["Định nghĩa semantic packet và graph-to-graph exchange.", "Liên thông giữa agent, trường học, địa phương, ứng dụng, corpus, KG.", "Hỗ trợ edge/cloud, offline-first cho vùng sâu, vùng xa.", "Đồng bộ với VTR để chống nhiễu, giả mạo, dữ liệu không rõ nguồn."], "expected": ["VCN protocol draft.", "Semantic exchange demo.", "Federated Vietnamese knowledge nodes.", "Cơ chế đồng bộ tri thức có kiểm chứng."], "cvnss": "CVNSS4.0 có thể làm lớp nhập liệu nhẹ, truyền gọn cho edge/IME, nhưng VCN trao đổi meaning ở tầng cao hơn, lưu canonical meaning graph.", "artifacts": "semantic_packet · node_registry · graph_sync · federated_index", "metrics": "Semantic interoperability · sync latency · evidence integrity · node availability", "tags": ["Cognitive Network", "Semantic Packet", "Federation", "Edge", "Trust"]}, "VDS": {"title": "Vietnamese Data Space", "sub": "Không gian dữ liệu tiếng Việt: đúng, đủ, sạch, sống, thống nhất, dùng chung.", "goal": "Tạo không gian dữ liệu cho corpus, dữ liệu chính phủ, học thuật, văn hóa, doanh nghiệp, voice, OCR, phương ngữ, Hán Nôm và 54 dân tộc theo chuẩn mở, có license, lineage và API.", "tasks": ["Phân loại corpus theo nguồn, quyền, domain, dialect, task, modality.", "Chuẩn hóa metadata, data card, model card, dataset card.", "Xây dựng pipeline data cleaning, dedup, PII filter, toxicity/bias filter.", "Đưa dữ liệu vào Data Factory để tạo SFT/DPO/Eval/ASR/TTS."], "expected": ["Vietnamese Data Space portal.", "Corpus registry.", "Dataset lineage dashboard.", "API truy vấn data dùng chung."], "cvnss": "VDS lưu song song Unicode, CVNSS4.0, no-accent và trace để tạo dữ liệu tăng cường cho LLM, BilaKey, ASR/TTS và benchmark.", "artifacts": "corpus_registry · dataset_cards · cleaning_pipeline · eval_bank", "metrics": "Coverage · dedup rate · license completeness · PII removal accuracy", "tags": ["Data Space", "Corpus", "Dataset Card", "SFT", "DPO"]}, "VML": {"title": "Vietnamese Meta Language", "sub": "Siêu ngôn ngữ: mô tả luật, tri thức, quy trình và logic tiếng Việt.", "goal": "Xây dựng cú pháp mô tả luật ngôn ngữ, quy trình hành chính, ontology, schema, reasoning rule và policy bằng dạng máy đọc được nhưng thân thiện với người Việt.", "tasks": ["Định nghĩa grammar cho rule: nếu-thì, điều kiện, ngoại lệ, mức tin cậy.", "Mô tả luật CVNSS4.0, chính tả, ontology, workflow và policy.", "Xuất/nhập JSON-LD/RDF/YAML/DSL để agent đọc được.", "Tạo compiler từ VML sang kiểm thử, schema và runtime rule."], "expected": ["VML DSL v0.1.", "Rulebook CVNSS4.0 bằng VML.", "Policy-as-code cho VIK.", "Bộ test sinh tự động từ luật."], "cvnss": "CVNSS4.0 là use case đầu tiên của VML: toàn bộ luật chuyển mã, ngoại lệ, trace và test case có thể mô tả bằng siêu ngôn ngữ này.", "artifacts": "vml_parser · rule_compiler · schema_exporter · test_generator", "metrics": "Rule coverage · compile success · test generation accuracy · explainability", "tags": ["Meta Language", "DSL", "Rule", "JSON-LD", "Policy-as-code"]}, "VIK": {"title": "Vietnamese Intelligence Kernel", "sub": "Kernel tri thức tiếng Việt: lõi suy luận chung đến 2050.", "goal": "Hợp nhất VES, VLIC, VSR, VOR, VKG, VCC, VTR, VCI, VCP, VAI, VOS, VCN, VDS và VML thành một kernel tri thức mở để agent, chatbot, search engine, trợ lý số, giáo dục, công vụ và AI tiếng Việt cùng dựa vào.", "tasks": ["Cung cấp kernel API: normalize, understand, link, verify, reason, act, explain.", "Điều phối LLM với dữ liệu, ontology, KG, trust, policy và interface.", "Tạo chuẩn mở cho cộng đồng phát triển extension/plugin/module.", "Duy trì roadmap 2026–2050, benchmark, governance, release gate."], "expected": ["VIK Kernel Specification.", "Open-source reference implementation.", "Vietnamese AI conformance suite.", "Hệ sinh thái module/agent/plugin dùng chung."], "cvnss": "CVNSS4.0 là tầng IR nhập liệu và trace đầu tiên trong kernel. Nó không thay thế tiếng Việt chuẩn mà giúp VIK có đường vào ASCII, giải thích được, kiểm thử được và phù hợp BilaKey.", "artifacts": "vik_core_api · conformance_suite · plugin_registry · roadmap_2050", "metrics": "End-to-end task success · semantic accuracy · trust score · adoption/community metrics", "tags": ["Kernel", "Vietnamese AI", "Open Standard", "Conformance", "2050"]}};
+function htmlList(arr){return arr.map(x=>`<li>${x}</li>`).join('')}
+function htmlChips(arr){return arr.map(x=>`<span>${x}</span>`).join('')}
+function openVikLayer(code){
+  const d=vikLayerDetails[code]; if(!d) return;
+  document.getElementById('vikModalCode').textContent=code;
+  document.getElementById('vikModalTitle').textContent=d.title;
+  document.getElementById('vikModalSub').textContent=d.sub;
+  document.getElementById('vikModalBody').innerHTML=`
+    <div class="vik-modal-grid">
+      <section class="vik-info full"><h3>Mục tiêu chiến lược</h3><p>${d.goal}</p><div class="vik-chips">${htmlChips(d.tags)}</div></section>
+      <section class="vik-info"><h3>Nhiệm vụ cốt lõi</h3><ul>${htmlList(d.tasks)}</ul></section>
+      <section class="vik-info"><h3>Kết quả dự kiến</h3><ul>${htmlList(d.expected)}</ul></section>
+      <section class="vik-info full"><h3>Vai trò của CVNSS4.0 trong tầng này</h3><p>${d.cvnss}</p><div class="vik-kv"><b>Artifacts</b><span>${d.artifacts}</span><b>Chỉ số đánh giá</b><span>${d.metrics}</span></div></section>
+    </div>`;
+  const modal=document.getElementById('vikLayerModal');
+  modal.classList.add('show'); modal.setAttribute('aria-hidden','false');
+}
+function closeVikLayer(){const modal=document.getElementById('vikLayerModal');modal.classList.remove('show');modal.setAttribute('aria-hidden','true')}
+document.querySelectorAll('.layer[data-vik]').forEach(el=>{
+  el.addEventListener('click',()=>openVikLayer(el.dataset.vik));
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openVikLayer(el.dataset.vik)}});
+});
+document.getElementById('vikModalClose').addEventListener('click',closeVikLayer);
+document.getElementById('vikLayerModal').addEventListener('click',e=>{if(e.target.id==='vikLayerModal')closeVikLayer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVikLayer()});
+
+const grammar = [
+  ['orthography','Chuẩn hóa văn bản và mã hóa Unicode','NFC/NFD, tổ hợp/dựng sẵn, ký tự đặc biệt, legacy encoding, font, Hán-Nôm.','Module: VES/VLIC · Metric: Unicode accuracy, normalization consistency'],
+  ['orthography','Đặt dấu thanh và quy tắc chính tả','Vị trí dấu thanh, hòa/hoà, quy tắc cũ/mới, lỗi sai dấu.','Module: VLIC orthography · Metric: tone placement accuracy'],
+  ['orthography','Biến đổi ngữ âm vùng miền trong chữ viết','Dzô, hông, mô, tê, răng, chi; phản ánh giọng địa phương trong text.','Module: regional lexicon · Metric: dialect robustness'],
+  ['phonology','Đơn vị âm tiết và âm vị học trong giọng nói','Phân đoạn âm tiết, thanh điệu, âm cuối, âm đệm, âm đầu, nguyên âm.','Module: syllable parser/ASR · Metric: syllable/tone accuracy'],
+  ['lexical','Phân tách từ Word Segmentation','Mơ hồ ranh giới từ, từ đơn/từ ghép, ảnh hưởng NER/POS/RAG.','Module: segmenter · Metric: F1 segmentation'],
+  ['lexical','Từ loại và gán nhãn POS','Từ đa chức năng, từ hư, danh/tính/động từ phụ thuộc ngữ cảnh.','Module: POS tagger · Metric: POS accuracy'],
+  ['lexical','Từ ghép, từ láy và thành ngữ cố định','Collocation, idiom, mẹ tròn con vuông, ăn nên làm ra, từ láy biểu cảm.','Module: MWE/idiom detector · Metric: MWE recall'],
+  ['lexical','Thực thể định danh NER và tên riêng','Tên người Việt, tên nước ngoài, địa danh, viết tắt, tổ chức, sản phẩm.','Module: NER/linker · Metric: entity F1/linking accuracy'],
+  ['syntax','Đại từ nhân xưng và vai xã hội','Tôi, mình, em, anh, chị, cô, chú, bác; ngôi thứ, kính ngữ, vai xã hội.','Module: persona/pragmatics · Metric: politeness appropriateness'],
+  ['syntax','Cấu trúc câu và phân tích cú pháp','Câu phức, lồng mệnh đề, khuyết chủ ngữ, đảo ngữ, topicalization.','Module: dependency parser · Metric: LAS/UAS'],
+  ['syntax','Nhập nhằng ngữ nghĩa từ vựng','Đa nghĩa, đồng âm, ngữ cảnh giải nghĩa, word sense disambiguation.','Module: VSR/WSD · Metric: sense accuracy'],
+  ['syntax','Vai nghĩa và diễn trị của động từ','Cấu trúc tham tố, semantic roles, bị/được, tác thể, bệnh thể.','Module: SRL · Metric: role F1'],
+  ['syntax','Phủ định và câu hỏi trong tiếng Việt','Không/chưa/chẳng, câu hỏi đuôi, lựa chọn, hả/à/ư/nhỉ.','Module: intent/polarity · Metric: question/polarity accuracy'],
+  ['discourse','Diễn ngôn và liên kết văn bản','Quan hệ liên câu, tuy nhiên/vì vậy, đồng tham chiếu, coherence.','Module: discourse parser/coref · Metric: coref/discourse F1'],
+  ['discourse','Ngữ dụng và hành vi ngôn từ','Hàm ý, gián tiếp, lịch sự, mỉa mai, châm biếm, speech acts.','Module: VCI pragmatics · Metric: intent/pragmatic accuracy'],
+  ['discourse','Biến thể phương ngữ từ vựng và cú pháp','Bắc/Trung/Nam, từ địa phương, mô tê răng rứa, hổng, nghen.','Module: dialect adapter · Metric: regional fairness'],
+  ['discourse','Chuyển mã Việt-Anh và ngôn ngữ lai','Code-switching, teen code, thuật ngữ AI, business English trong câu Việt.','Module: code-switch detector · Metric: mixed-language accuracy'],
+  ['lexical','Phát hiện và sửa lỗi chính tả, ngữ pháp','Hỏi/ngã, s/x, ch/tr, câu què, thiếu chủ-vị, lỗi OCR/ASR.','Module: spell/grammar repair · Metric: correction F1/CER'],
+  ['syntax','Rút trích thông tin và quan hệ','Từ NER đến event, relation, cause-effect, time, slot filling.','Module: IE/RE/Event · Metric: relation/event F1'],
+  ['llmvoice','LLM và vấn đề ảo giác','Hallucination, factuality, thiếu benchmark tiếng Việt, trích dẫn sai nguồn.','Module: VTR/eval · Metric: factuality/hallucination rate'],
+  ['llmvoice','Tokenization và giới hạn từ vựng trong LLM','BPE cắt âm tiết, token hiếm, dấu tách rời, CVNSS augmentation.','Module: tokenizer lab · Metric: fertility/OOV/token cost'],
+  ['llmvoice','Nhận dạng giọng nói ASR tiếng Việt','Nhiễu, giọng vùng, overlapping speech, tên riêng, dấu thanh.','Module: ASR correction · Metric: WER/CER/tone WER'],
+  ['llmvoice','Tổng hợp giọng nói TTS tự nhiên','Thanh điệu, ngữ điệu, ngắt nghỉ, cảm xúc, vai xã hội, vùng miền.','Module: TTS style controller · Metric: MOS/naturalness'],
+  ['llmvoice','Đánh giá và đạo đức AI tiếng Việt','Benchmark thiếu, bias giới/miền, an toàn nội dung, quyền dữ liệu cộng đồng.','Module: governance/eval · Metric: safety/bias score']
+];
+const grid = document.getElementById('grammarGrid');
+function renderGrammar(filter='all'){
+  grid.innerHTML='';
+  grammar.forEach((g,i)=>{
+    if(filter!=='all' && g[0]!==filter) return;
+    const el=document.createElement('article');
+    el.className='grammar-card searchable';
+    el.dataset.cat=g[0];
+    el.innerHTML=`<div class="grammar-no">${String(i+1).padStart(2,'0')}</div><h3>${g[1]}</h3><p>${g[2]}</p><div class="meta">${g[3]}</div>`;
+    grid.appendChild(el);
+  });
+}
+renderGrammar();
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderGrammar(btn.dataset.filter);applySearch();}));
+const search=document.getElementById('search');
+function applySearch(){
+  const q=(search.value||'').trim().toLowerCase();
+  document.querySelectorAll('.searchable').forEach(el=>{
+    if(!q){el.classList.remove('hide');return;}
+    el.classList.toggle('hide', !el.innerText.toLowerCase().includes(q));
+  });
+}
+search.addEventListener('input', applySearch);
+const navLinks=[...document.querySelectorAll('.nav a')];
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{let cur='';secs.forEach(s=>{if(scrollY>=s.offsetTop-140)cur='#'+s.id});navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===cur));},{passive:true});
+</script>
+</body>
+</html>
